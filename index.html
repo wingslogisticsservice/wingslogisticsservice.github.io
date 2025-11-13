@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WINGS LOGISTICS SERVICE D.O.O. - Podrška u Transportu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1577562302396-b072c67fab82?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            transform: translateY(-20px);
+            opacity: 0;
+        }
+        .modal-backdrop.opacity-100 .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .group:hover .group-hover\:translate-x-1 {
+            transform: translateX(0.25rem);
+        }
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 1.25rem;
+            left: -3.5rem; 
+            width: 2.5rem;
+            height: 2px;
+            background-color: #fb923c; 
+        }
+        .step-card:first-child::before {
+            display: none;
+        }
+        .header-scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(8px);
+        }
+        .header-scrolled a, .header-scrolled .text-gray-900 {
+            color: #374151; /* text-gray-700 */
+        }
+        .header-scrolled a:hover {
+            color: #f97316; /* text-orange-500 */
+        }
+        .header-scrolled button.bg-orange-500 {
+            color: white; /* Keep button text white */
+            text-shadow: none;
+        }
+        
+        header:not(.header-scrolled) a,
+        header:not(.header-scrolled) button {
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+        header:not(.header-scrolled) a:hover {
+            color: #fb923c; /* text-orange-400 */
+        }
+        header:not(.header-scrolled) button.bg-orange-500 {
+            color: white;
+            text-shadow: none;
+        }
+        header:not(.header-scrolled) .text-gray-900 {
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+        
+         @media (max-width: 768px) {
+            .step-card::before {
+                top: -2.5rem;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 2px;
+                height: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-xl font-bold text-gray-900 transition-colors duration-300">
+                WINGS LOGISTICS SERVICE
+            </a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#about" class="text-gray-600 hover:text-orange-500 transition-colors duration-300">O Nama</a>
+                <a href="#services" class="text-gray-600 hover:text-orange-500 transition-colors duration-300">Naše Usluge</a>
+                <a href="#advantages" class="text-gray-600 hover:text-orange-500 transition-colors duration-300">Prednosti</a>
+                <a href="#process" class="text-gray-600 hover:text-orange-500 transition-colors duration-300">Proces</a>
+                <button onclick="openModal('contact-modal')" class="bg-orange-500 text-white px-5 py-2 rounded-full font-medium hover:bg-orange-600 transition-all duration-300 shadow-lg">
+                    Kontaktirajte Nas
+                </button>
+            </div>
+            <div class="md:hidden">
+                <button onclick="openModal('contact-modal')" class="bg-orange-500 text-white px-4 py-2 rounded-full font-medium hover:bg-orange-600 transition duration-300 text-sm">
+                    Kontakt
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-bg h-screen flex items-center justify-center text-center text-white px-6">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+                    WINGS LOGISTICS SERVICE D.O.O.
+                </h1>
+                <p class="text-xl md:text-2xl font-light" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.7);">
+                    Vaš pouzdan partner za sveobuhvatna i efikasna rešenja u transportnoj logistici i pratećim delatnostima.
+                </p>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Ko smo mi? Naša Priča i Misija</h2>
+                <p class="text-lg text-center text-gray-600 mb-16">Otkrijte snagu koja pokreće našu posvećenost izvrsnosti.</p>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left text-gray-700 space-y-4 text-base md:text-lg">
+                        <p>
+                            WINGS LOGISTICS SERVICE D.O.O. je specijalizovana kompanija sa sedištem u Beogradu, posvećena pružanju vrhunskih pomoćnih usluga u oblasti transporta. Naša osnovna delatnost je da osiguramo da logistički lanci naših klijenata funkcionišu besprekorno, efikasno i bez zastoja.
+                        </p>
+                        <p>
+                            Razumemo da je u današnjem brzom poslovnom svetu pouzdanost ključna. Zbog toga se naš tim stručnjaka fokusira na proaktivnu komunikaciju, detaljno planiranje i precizno izvršenje svakog zadatka. Koristimo duboko poznavanje tržišta i regulativa kako bismo predvideli izazove i ponudili optimalna rešenja.
+                        </p>
+                        <p>
+                            Nismo samo dobavljač usluga; mi smo vaš strateški partner. Naša misija je da kroz inovativne pristupe i posvećenost detaljima doprinesemo rastu i uspehu vašeg poslovanja. Bilo da se radi o optimizaciji ruta, upravljanju dokumentacijom ili koordinaciji sa trećim stranama, mi smo tu da vam olakšamo poslovanje.
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Tim na sastanku" class="rounded-lg shadow-xl w-full h-auto object-cover" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 md:py-32 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Šta Nudimo: Integrisane Logističke Usluge</h2>
+                <p class="text-lg text-center text-gray-600 mb-16">Rešenja dizajnirana da optimizuju vaše transportne operacije.</p>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-orange-500 mb-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
+                        </svg>
+                        <h3 class="text-2xl font-semibold mb-3">Optimizacija Lanca Snabdevanja</h3>
+                        <p class="text-gray-600">
+                            Analiziramo vaše postojeće tokove robe i identifikujemo ključne tačke za poboljšanje i uštedu. Kroz pametno planiranje ruta i konsolidaciju pošiljki, direktno smanjujemo vaše operativne troškove. Naš cilj je da stvorimo vitak (lean) i agilan lanac snabdevanja koji brzo reaguje na promene.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-orange-500 mb-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                        </svg>
+                        <h3 class="text-2xl font-semibold mb-3">Upravljanje Skladištem i Distribucija</h3>
+                        <p class="text-gray-600">
+                            Nudimo moderna rešenja za prateće usluge skladištenja, koja su u potpunosti prilagođena vašim potrebama. Naši sistemi omogućavaju efikasno upravljanje zalihama, precizno komisioniranje i pakovanje. Time osiguravamo brzu i tačnu pripremu robe za dalju distribuciju i isporuku.
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300 border border-gray-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-12 h-12 text-orange-500 mb-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h-4.5c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125v-9M10.125 2.25h.375a9 9 0 019 9v.375M10.125 2.25A3.375 3.375 0 0113.5 5.625v1.5c0 .621.504 1.125 1.125 1.125h1.5a3.375 3.375 0 013.375 3.375M9 15l2.25 2.25L15 12" />
+                        </svg>
+                        <h3 class="text-2xl font-semibold mb-3">Konsalting i Administrativna Podrška</h3>
+                        <p class="text-gray-600">
+                            Pružamo stručne savete i administrativnu podršku vezanu za transportnu dokumentaciju, procedure i regulative. Pomažemo vam da se lakše snađete u složenim procesima i osiguramo da je sva papirologija ispravna. Naša podrška vam omogućava da se fokusirate na svoju osnovnu delatnost.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="advantages" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Zašto Izabrati Nas: Naše Ključne Prednosti</h2>
+                <p class="text-lg text-center text-gray-600 mb-16">Efikasnost, pouzdanost i partnerstvo na koje možete računati.</p>
+                
+                <div class="grid md:grid-cols-3 gap-10">
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden border border-gray-100 transition-transform duration-300 hover:scale-105">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Prilagođena Rešenja" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3">Prilagođena Rešenja</h3>
+                            <p class="text-gray-600">
+                                Ne verujemo u pristup "jedna veličina za sve". Svakom klijentu pristupamo individualno, detaljno analizirajući specifične zahteve i dizajnirajući logističko rešenje koje se savršeno uklapa u njihov poslovni model i ciljeve.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden border border-gray-100 transition-transform duration-300 hover:scale-105">
+                        <img src="main1.jpg" alt="Tehnološka Efikasnost" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3">Tehnološka Efikasnost</h3>
+                            <p class="text-gray-600">
+                                Koristimo savremene softverske alate za upravljanje i praćenje procesa. Ovo nam omogućava optimizaciju rada, digitalno upravljanje dokumentacijom, smanjenje papirologije i minimiziranje mogućnosti za ljudsku grešku.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden border border-gray-100 transition-transform duration-300 hover:scale-105">
+                        <img src="main2.jpg" alt="Proaktivna Podrška" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold mb-3">Proaktivna Podrška</h3>
+                            <p class="text-gray-600">
+                                Naš tim je uvek dostupan da odgovori na sve vaše upite i reši potencijalne izazove pre nego što postanu stvarni problemi. Verujemo u transparentnu i redovnu komunikaciju, obaveštavajući vas o statusu vaših operacija.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="py-20 md:py-32 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-gray-900">Naš Pristup: Kako Radimo</h2>
+                <p class="text-lg text-center text-gray-600 mb-20">Strukturiran proces u 3 koraka za garantovane rezultate.</p>
+                
+                <div class="relative flex flex-col md:flex-row justify-between max-w-6xl mx-auto">
+                    
+                    <div class="step-card relative flex-1 md:pr-10 mb-12 md:mb-0">
+                        <div class="flex items-center mb-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-orange-500 text-white font-bold text-xl mr-4 shadow-lg">1</div>
+                            <h3 class="text-2xl font-semibold">Analiza i Planiranje</h3>
+                        </div>
+                        <p class="text-gray-600 pl-16">
+                            Prvi korak je duboko razumevanje vaših logističkih potreba. Naš tim detaljno analizira vaše zahteve, obim posla i specifiчности tereta kako bi dizajnirao najefikasniji i najisplativiji plan podrške.
+                        </p>
+                    </div>
+                    
+                    <div class="step-card relative flex-1 md:px-5 mb-12 md:mb-0">
+                        <div class="flex items-center mb-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-orange-500 text-white font-bold text-xl mr-4 shadow-lg">2</div>
+                            <h3 class="text-2xl font-semibold">Implementacija i Izvršenje</h3>
+                        </div>
+                        <p class="text-gray-600 pl-16">
+                            Nakon potvrde plana, prelazimo na besprekorno izvršenje. Koordiniramo sve uključene strane, upravljamo potrebnom dokumentacijom i osiguravamo da se sve aktivnosti odvijaju tačno po dogovoru i u zadatim rokovima.
+                        </p>
+                    </div>
+
+                    <div class="step-card relative flex-1 md:pl-10">
+                        <div class="flex items-center mb-4">
+                            <div class="flex items-center justify-center w-12 h-12 rounded-full bg-orange-500 text-white font-bold text-xl mr-4 shadow-lg">3</div>
+                            <h3 class="text-2xl font-semibold">Praćenje i Optimizacija</h3>
+                        </div>
+                        <p class="text-gray-600 pl-16">
+                            Naš posao se ne završava izvršenjem. Kontinuirano pratimo sve operacije i pružamo vam redovne, transparentne izveštaje. Koristimo prikupljene podatke da identifikujemo mogućnosti za dalju optimizaciju.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-info" class="py-20 md:py-32 bg-gray-900 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Stupite u Kontakt</h2>
+                <p class="text-lg text-gray-300 mb-10 max-w-2xl mx-auto">
+                    Spremni smo da odgovorimo na vaša pitanja. Pošaljite nam upit putem forme ili nas kontaktirajte direktno.
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-8 md:space-y-0 md:space-x-12">
+                    <div class="text-center">
+                        <h4 class="text-xl font-semibold mb-2 text-orange-400">Adresa</h4>
+                        <p class="text-gray-200">Dubljanska 27 a</p>
+                        <p class="text-gray-200">PAK 122515, Beograd</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <h4 class="text-xl font-semibold mb-2 text-orange-400">Korporativna Pošta</h4>
+                        <a href="mailto:info@wingslogisticsservice.pro" class="text-gray-200 hover:text-orange-400 transition duration-300">
+                            info@wingslogisticsservice.pro
+                        </a>
+                        <p class="text-gray-400 text-sm mt-1">(Za sve upite i partnerstva)</p>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <button onclick="openModal('contact-modal')" class="bg-orange-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-orange-600 transition duration-300 shadow-2xl">
+                        Imate Pitanje? Pošaljite Upit
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8">
+        <div class="container mx-auto px-6 text-center text-sm">
+            <p>&copy; <span id="currentYear"></span> WINGS LOGISTICS SERVICE D.O.O. Sva prava zadržana.</p>
+            <p class="mt-1">Dizajn i razvoj prilagođenog rešenja.</p>
+        </div>
+    </footer>
+
+
+    <div id="contact-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 opacity-0 pointer-events-none p-6" onclick="closeModal('contact-modal', event)">
+        <div class="modal-content bg-white w-full max-w-lg p-8 rounded-xl shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('contact-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-700 transition duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <h2 class="text-3xl font-bold mb-2 text-gray-900">Kontakt Forma</h2>
+            <p class="text-gray-600 mb-6">Ostavite nam poruku i naš tim će Vas uskoro kontaktirati.</p>
+            
+            <form id="contactForm">
+                <div class="mb-5">
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Ime i Prezime</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition duration-300">
+                </div>
+                
+                <div class="mb-5">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Vaša Email Adresa</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition duration-300">
+                </div>
+                
+                <div class="mb-5">
+                    <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Tema Poruke</label>
+                    <select id="subject" name="subject" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition duration-300 bg-white appearance-none">
+                        <option value="" disabled selected>Izaberite temu</option>
+                        <option value="Opšti upit">Opšti upit</option>
+                        <option value="Zahtev za ponudu">Zahtev za ponudu</option>
+                        <option value="Partnerstvo">Partnerstvo</option>
+                        <option value="Drugo">Drugo</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Poruka</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent transition duration-300"></textarea>
+                </div>
+                
+                <div>
+                    <button type="submit" class="w-full bg-orange-500 text-white px-6 py-4 rounded-lg font-bold text-lg hover:bg-orange-600 transition duration-300 shadow-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2">
+                        Pošalji Poruku
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 opacity-0 pointer-events-none p-6" onclick="closeModal('success-modal', event)">
+        <div class="modal-content bg-white w-full max-w-md p-8 rounded-xl shadow-2xl text-center" onclick="event.stopPropagation()">
+            <div class="flex justify-center mb-6">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-12 h-12 text-green-500">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold mb-3 text-gray-900">Poruka Poslata!</h2>
+            <p class="text-gray-600 mb-8">
+                Hvala Vam na upitu. Javićemo Vam se u najkraćem mogućem roku.
+            </p>
+            <button onclick="closeModal('success-modal')" class="w-full bg-gray-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition duration-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2">
+                Zatvori
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                modal.classList.add('opacity-100');
+            }
+        }
+
+        function closeModal(modalId, event) {
+            const modal = document.getElementById(modalId);
+            if (event && event.target !== modal) {
+                return;
+            }
+            if (modal) {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                modal.classList.remove('opacity-100');
+            }
+        }
+        
+        document.querySelectorAll('.modal-backdrop').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+            
+            const closeButton = modal.querySelector('.modal-content button[onclick^="closeModal"]');
+            if (closeButton) {
+                closeButton.addEventListener('click', (e) => {
+                    e.stopPropagation(); 
+                    closeModal(modal.id);
+                });
+            }
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const modalToClose = document.getElementById('contact-modal');
+                if (modalToClose) {
+                    modalToClose.classList.add('pointer-events-none', 'opacity-0');
+                    modalToClose.classList.remove('opacity-100');
+                }
+                
+                setTimeout(() => {
+                    openModal('success-modal');
+                    contactForm.reset();
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>
